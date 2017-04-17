@@ -90,13 +90,32 @@ end
 #
 # example: 
 # shell_always:
-#    - cmd: php /srv/google-dev/bin/console server:start 192.168.52.25:8080 --force
+#   - cmd: php /srv/google-dev/bin/console server:start 192.168.52.25:8080 --force
 def shell_provisioners_always(vm, host)
   if host.has_key?('shell_always')
     scripts = host['shell_always']
 
     scripts.each do |script|
       vm.provision "shell", inline: script['cmd'], run: "always"
+    end
+  end
+end
+
+# }}}
+
+
+# Adds forwarded ports to your vagrant machine so they are available from your phone
+#
+# example: 
+#  forwarded_ports:
+#    - guest: 88
+#      host: 8080
+def forwarded_ports(vm, host)
+  if host.has_key?('forwarded_ports')
+    ports = host['forwarded_ports']
+
+    ports.each do |port|
+      vm.network "forwarded_port", guest: port['guest'], host: port['host']
     end
   end
 end
