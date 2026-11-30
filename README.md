@@ -1,5 +1,7 @@
 # Ansible Skeleton
 
+> **Notice:** I'm archiving this repository as I haven't updated it in years. I moved to a setup where Ansible is installed on a VM, the "control" node, which is provisioned with a Bash script. This concept is implemented in other repos, e.g. <https://github.com/HoGentTIN/infra-labs> and <https://github.com/bertvv/vagrant-shell-skeleton>. There is no longer need to maintain this repo.
+
 An opinionated skeleton that considerably simplifies setting up an Ansible project with a development environment powered by Vagrant.
 
 Advantages include:
